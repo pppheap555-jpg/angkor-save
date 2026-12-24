@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="km" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Angkor Save – កម្មវិធីទាញយកវីដេអូ និងបម្លែង MP3</title>
+  <meta
+    name="description"
+    content="Angkor Save – កម្មវិធីទាញយកវីដេអូ YouTube, YouTube Shorts, TikTok កម្រិត 360p–1080p និងបម្លែងជា MP3 រក្សាទុកទៅទូរស័ព្ទយ៉ាងងាយស្រួល ជាភាសាខ្មែរ។"
+  />
+  <meta name="theme-color" content="#CD4124" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Angkor Save" />
+
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/icons/icon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="container topbar-inner">
+        <a href="/" class="brand" id="brand-home-link" aria-label="Angkor Save Home">
+          <img
+            src="/static/icons/icon-64.png"
+            alt="Angkor Save Logo"
+            class="brand-logo"
+            width="42"
+            height="42"
+          />
+          <div class="brand-text">
+            <span class="brand-name">Angkor Save</span>
+            <span class="brand-tagline" data-i18n="brand_tagline">ទាញយកវីដេអូ &amp; បម្លែង MP3</span>
+          </div>
+        </a>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="btn-open-share-modal"
+            class="btn-ghost btn-compact"
+            aria-label="Share and Install App"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M18 18h3v3h-3z"></path>
+              <path d="M14 20h1"></path>
+              <path d="M20 14h1"></path>
+            </svg>
+            <span data-i18n="btn_share_access">ប្រើលើទូរស័ព្ទ</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-lang-toggle"
+            class="btn-ghost btn-compact"
+            aria-label="Switch Language"
+          >
+            <span id="lang-toggle-label">EN</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-theme-toggle"
+            class="btn-icon"
+            aria-label="Toggle Light/Dark Theme"
+          >
+            <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path><path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path><path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content" role="main">
+      <section class="hero" aria-labelledby="hero-heading">
+        <h1 id="hero-heading" class="hero-title" data-i18n="hero_title">
+          ទាញយកវីដេអូ និងបម្លែង MP3 ទៅក្នុងទូរស័ព្ទ
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          គាំទ្រ YouTube វីដេអូវែង YouTube Shorts និង TikTok ជាមួយជម្រើសគុណភាព 360p ដល់ 1080p ឬសំឡេង MP3 ច្បាស់ល្អ សម្រាប់មាតិកាដែលអ្នកមានសិទ្ធិទាញយក។
+        </p>
+
+        <div class="platform-strip" aria-label="Supported Platforms">
+          <span class="platform-tag" data-i18n="platform_tag_yt">YouTube វីដេអូវែង</span>
+          <span class="platform-tag">YouTube Shorts</span>
+          <span class="platform-tag">TikTok</span>
+          <span class="platform-tag">MP4 · 360p–1080p</span>
+          <span class="platform-tag" data-i18n="platform_tag_mp3">សំឡេង MP3</span>
+        </div>
+      </section>
+
+      <nav class="section-tabs" role="tablist" aria-label="Main Navigation">
+        <button
+          type="button"
+          id="tab-downloader"
+          class="section-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-downloader"
+        >
+          <span data-i18n="tab_download">ទាញយក &amp; បម្លែង</span>
+        </button>
+        <button
+          type="button"
+          id="tab-history"
+          class="section-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-history"
+        >
+          <span data-i18n="tab_history">ប្រវត្តិការទាញយក</span>
+          <span id="history-count-badge" class="tab-badge">0</span>
+        </button>
+        <button
+          type="button"
+          id="tab-guide"
+          class="section-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-guide"
+        >
+          <span data-i18n="tab_guide">វិធីប្រើ &amp; សិទ្ធិ</span>
+        </button>
+      </nav>
+
+      <!-- DOWNLOADER PANEL -->
+      <section
+        id="panel-downloader"
+        class="panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-downloader"
+      >
+        <div class="surface downloader-surface">
+          <form id="download-form" novalidate>
+            <!-- URL Input Group -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="url-input" class="field-label" data-i18n="label_url">
+                  បិទភ្ជាប់តំណភ្ជាប់វីដេអូ (YouTube, Shorts ឬ TikTok)
+                </label>
+                <span id="detected-platform-pill" class="detected-pill hidden"></span>
+              </div>
+
+              <div class="url-bar">
+                <input
+                  id="url-input"
+                  name="url"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="off"
+                  spellcheck="false"
+                  class="url-input"
+                  placeholder="https://www.youtube.com/watch?v=... ឬ https://www.tiktok.com/..."
+                  data-i18n-placeholder="placeholder_url"
+                  aria-describedby="url-helper-text"
+                />
+                <div class="url-bar-actions">
+                  <button
+                    type="button"
+                    id="btn-clear-url"
+                    class="btn-tool hidden"
+                    title="Clear URL"
+                    aria-label="Clear URL"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-copy-url"
+                    class="btn-tool"
+                    data-i18n-title="btn_copy"
+                    aria-label="Copy URL"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <span data-i18n="btn_copy">ចម្លង</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-paste-url"
+                    class="btn-tool btn-tool-accent"
+                    aria-label="Paste URL"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                    </svg>
+                    <span data-i18n="btn_paste">បិទភ្ជាប់</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="url-footer-row">
+                <p id="url-helper-text" class="helper-text" data-i18n="helper_url">
+                  គាំទ្រតំណភ្ជាប់ពេញ តំណភ្ជាប់ខ្លី (youtu.be, vt.tiktok.com) និងអត្ថបទចែករំលែកពី TikTok។
+                </p>
+                <button type="button" id="btn-sample-url" class="btn-link" data-i18n="btn_sample">
+                  សាកល្បងតំណគំរូ
+                </button>
+              </div>
+            </div>
+
+            <!-- Format Mode Selector -->
+            <div class="options-grid">
+              <div class="field-group">
+                <span class="field-label" data-i18n="label_format">ទម្រង់ឯកសារ</span>
+                <div class="segmented-control" role="radiogroup" aria-label="Output Format">
+                  <button
+                    type="button"
+                    id="btn-mode-video"
+                    class="segment-btn is-selected"
+                    role="radio"
+                    aria-checked="true"
+                    data-mode="video"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m22 8-6 4 6 4V8Z"></path>
+                      <rect width="14" height="12" x="2" y="6" rx="2" ry="2"></rect>
+                    </svg>
+                    <span data-i18n="mode_video">វីដេអូ MP4</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-mode-mp3"
+                    class="segment-btn"
+                    role="radio"
+                    aria-checked="false"
+                    data-mode="mp3"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                    <span data-i18n="mode_mp3">បម្លែង MP3</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Video Quality Options -->
+              <div class="field-group" id="quality-selector-group">
+                <span class="field-label" data-i18n="label_quality">ជ្រើសរើសគុណភាពវីដេអូ</span>
+                <div class="quality-pills" role="radiogroup" aria-label="Video Quality">
+                  <button type="button" id="btn-quality-360" class="quality-pill" data-quality="360" role="radio" aria-checked="false">
+                    <span class="quality-res">360p</span>
+                    <span class="quality-tag" data-i18n="q_360_tag">ទំហំតូច</span>
+                  </button>
+                  <button type="button" id="btn-quality-480" class="quality-pill" data-quality="480" role="radio" aria-checked="false">
+                    <span class="quality-res">480p</span>
+                    <span class="quality-tag" data-i18n="q_480_tag">ស្តង់ដារ</span>
+                  </button>
+                  <button type="button" id="btn-quality-720" class="quality-pill is-selected" data-quality="720" role="radio" aria-checked="true">
+                    <span class="quality-res">720p</span>
+                    <span class="quality-tag" data-i18n="q_720_tag">HD ច្បាស់</span>
+                  </button>
+                  <button type="button" id="btn-quality-1080" class="quality-pill" data-quality="1080" role="radio" aria-checked="false">
+                    <span class="quality-res">1080p</span>
+                    <span class="quality-tag" data-i18n="q_1080_tag">Full HD</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- MP3 Bitrate Options -->
+              <div class="field-group hidden" id="bitrate-selector-group">
+                <span class="field-label" data-i18n="label_bitrate">ជ្រើសរើសកម្រិតសំឡេង MP3</span>
+                <div class="quality-pills quality-pills-3" role="radiogroup" aria-label="MP3 Bitrate">
+                  <button type="button" id="btn-bitrate-128" class="quality-pill" data-bitrate="128" role="radio" aria-checked="false">
+                    <span class="quality-res">128 kbps</span>
+                    <span class="quality-tag" data-i18n="b_128_tag">ទំហំតូច</span>
+                  </button>
+                  <button type="button" id="btn-bitrate-192" class="quality-pill is-selected" data-bitrate="192" role="radio" aria-checked="true">
+                    <span class="quality-res">192 kbps</span>
+                    <span class="quality-tag" data-i18n="b_192_tag">ច្បាស់ល្អ</span>
+                  </button>
+                  <button type="button" id="btn-bitrate-320" class="quality-pill" data-bitrate="320" role="radio" aria-checked="false">
+                    <span class="quality-res">320 kbps</span>
+                    <span class="quality-tag" data-i18n="b_320_tag">គុណភាពខ្ពស់</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rights & Compliance Gate -->
+            <div class="compliance-box">
+              <label class="checkbox-row" for="chk-authorized">
+                <input type="checkbox" id="chk-authorized" name="authorized" />
+                <span class="checkbox-text">
+                  <span data-i18n="auth_confirm">
+                    ខ្ញុំបញ្ជាក់ថា ខ្ញុំជាម្ចាស់មាតិកា មានការអនុញ្ញាតពីម្ចាស់សិទ្ធិ ឬមាតិកាស្ថិតក្រោមអាជ្ញាប័ណ្ណសាធារណៈ/Creative Commons និងគោរពតាមលក្ខខណ្ឌវេទិកា។
+                  </span>
+                  <button type="button" id="btn-open-policy" class="btn-link inline-link" data-i18n="read_policy">
+                    អានគោលការណ៍សិទ្ធិ
+                  </button>
+                </span>
+              </label>
+            </div>
+
+            <!-- Primary Actions -->
+            <div class="action-row">
+              <button type="button" id="btn-inspect" class="btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <span data-i18n="btn_inspect">ពិនិត្យព័ត៌មានវីដេអូ</span>
+              </button>
+              <button type="submit" id="btn-download" class="btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" x2="12" y1="15" y2="3"></line>
+                </svg>
+                <span id="btn-download-label" data-i18n="btn_download_video">ទាញយក និងរក្សាទុក</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Error Alert Surface -->
+        <div id="error-banner" class="error-surface hidden" role="alert" aria-live="assertive">
+          <div class="error-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" x2="12" y1="8" y2="12"></line>
+              <line x1="12" x2="12.01" y1="16" y2="16"></line>
+            </svg>
+          </div>
+          <div class="error-body">
+            <p id="error-message" class="error-title"></p>
+            <p id="error-suggestion" class="error-suggestion"></p>
+          </div>
+          <button type="button" id="btn-dismiss-error" class="btn-icon-sm" aria-label="Dismiss Error">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Inspected Media & Active Job Surface -->
+        <div id="result-surface" class="surface result-surface hidden" aria-live="polite">
+          <div class="media-preview-row">
+            <div class="thumb-frame" id="preview-thumb-frame">
+              <img id="preview-thumb" src="" alt="Media Thumbnail" class="hidden" />
+              <div id="preview-thumb-fallback" class="thumb-fallback">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                </svg>
+              </div>
+              <span id="preview-duration" class="duration-badge hidden">0:00</span>
+            </div>
+
+            <div class="media-meta">
+              <div class="meta-badges">
+                <span id="preview-platform-badge" class="meta-badge"></span>
+                <span id="preview-license-badge" class="meta-badge meta-badge-neutral hidden"></span>
+              </div>
+              <h2 id="preview-title" class="media-title"></h2>
+              <p id="preview-uploader" class="media-uploader"></p>
+              <div id="preview-quality-chips" class="quality-availability-row hidden"></div>
+            </div>
+          </div>
+
+          <!-- Progress Area -->
+          <div id="job-progress-area" class="progress-area hidden">
+            <div class="progress-header">
+              <span id="job-stage-label" class="progress-stage"></span>
+              <span id="job-stats-label" class="progress-stats mono"></span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="job-progressbar">
+              <div id="job-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-actions">
+              <button type="button" id="btn-cancel-job" class="btn-link danger-link" data-i18n="btn_cancel">
+                បោះបង់ការទាញយក
+              </button>
+            </div>
+          </div>
+
+          <!-- Ready / Save to Phone Area -->
+          <div id="job-ready-area" class="ready-area hidden">
+            <div class="ready-summary">
+              <div class="ready-check" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="ready-file-info">
+                <span id="ready-filename" class="ready-filename"></span>
+                <span id="ready-meta" class="ready-meta mono"></span>
+              </div>
+            </div>
+
+            <div class="ready-actions">
+              <a id="btn-save-file" href="#" download class="btn-primary btn-save-phone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" x2="12" y1="15" y2="3"></line>
+                </svg>
+                <span data-i18n="btn_save_phone">រក្សាទុកទៅក្នុងទូរស័ព្ទ</span>
+              </a>
+
+              <button type="button" id="btn-share-file" class="btn-secondary hidden">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                  <polyline points="16 6 12 2 8 6"></polyline>
+                  <line x1="12" x2="12" y1="2" y2="15"></line>
+                </svg>
+                <span data-i18n="btn_share_save">រក្សាទុកទៅ Photos / ចែករំលែក</span>
+              </button>
+            </div>
+
+            <details class="mobile-save-tips">
+              <summary data-i18n="save_tips_summary">វិធីរកឯកសារលើទូរស័ព្ទ iPhone និង Android</summary>
+              <ul class="tips-list">
+                <li data-i18n="save_tip_ios">
+                  <strong>iPhone (Safari):</strong> ចុចប៊ូតុង "រក្សាទុកទៅក្នុងទូរស័ព្ទ" -> ចុច Download -> បើកកម្មវិធី Files (Downloads) ឬប្រើប៊ូតុង "រក្សាទុកទៅ Photos" ដើម្បីរក្សាទុកក្នុងវិចិត្រសាល។
+                </li>
+                <li data-i18n="save_tip_android">
+                  <strong>Android (Chrome):</strong> ឯកសារនឹងរក្សាទុកដោយស្វ័យប្រវត្តិទៅក្នុងថត Downloads / My Files ហើយ MP3 អាចចាក់ក្នុងកម្មវិធីតន្ត្រីបានភ្លាមៗ។
+                </li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY PANEL -->
+      <section
+        id="panel-history"
+        class="panel hidden"
+        role="tabpanel"
+        aria-labelledby="tab-history"
+      >
+        <div class="surface history-surface">
+          <div class="history-toolbar">
+            <div class="history-search-wrap">
+              <input
+                type="search"
+                id="history-search-input"
+                class="search-input"
+                placeholder="ស្វែងរកក្នុងប្រវត្តិ..."
+                data-i18n-placeholder="placeholder_history_search"
+              />
+            </div>
+            <button type="button" id="btn-clear-history" class="btn-ghost danger-text" data-i18n="btn_clear_history">
+              សម្អាតប្រវត្តិទាំងអស់
+            </button>
+          </div>
+
+          <div class="history-filters" role="group" aria-label="Filter History">
+            <button type="button" id="filter-all" class="filter-chip is-active" data-filter="all" data-i18n="filter_all">ទាំងអស់</button>
+            <button type="button" id="filter-youtube" class="filter-chip" data-filter="youtube_video">YouTube</button>
+            <button type="button" id="filter-shorts" class="filter-chip" data-filter="youtube_shorts">Shorts</button>
+            <button type="button" id="filter-tiktok" class="filter-chip" data-filter="tiktok_video">TikTok</button>
+            <button type="button" id="filter-mp3" class="filter-chip" data-filter="mp3">MP3</button>
+          </div>
+
+          <div id="history-list" class="history-list"></div>
+
+          <div id="history-empty" class="empty-state">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 8v4l3 3"></path>
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            <p class="empty-title" data-i18n="history_empty_title">មិនទាន់មានប្រវត្តិការទាញយកនៅឡើយទេ</p>
+            <p class="empty-desc" data-i18n="history_empty_desc">រាល់វីដេអូ ឬឯកសារ MP3 ដែលអ្នកបានទាញយក នឹងត្រូវរក្សាទុកក្នុងបញ្ជីនេះនៅលើឧបករណ៍របស់អ្នក។</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GUIDE & ACCESS PANEL -->
+      <section
+        id="panel-guide"
+        class="panel hidden"
+        role="tabpanel"
+        aria-labelledby="tab-guide"
+      >
+        <div class="surface guide-surface">
+          <h2 class="section-heading" data-i18n="guide_heading">របៀបប្រើប្រាស់ និងការចូលប្រើលើទូរស័ព្ទ</h2>
+          <ol class="guide-steps">
+            <li data-i18n="guide_step_1">
+              <strong>១. ចម្លង និងបិទភ្ជាប់តំណភ្ជាប់៖</strong> ចម្លងតំណវីដេអូពី YouTube, YouTube Shorts ឬ TikTok រួចចុចប៊ូតុង "បិទភ្ជាប់"។
+            </li>
+            <li data-i18n="guide_step_2">
+              <strong>២. ជ្រើសរើសទម្រង់ និងគុណភាព៖</strong> ជ្រើសរើស MP4 (360p, 480p, 720p, 1080p) ឬបម្លែងជា MP3 (128, 192, 320 kbps)។
+            </li>
+            <li data-i18n="guide_step_3">
+              <strong>៣. បញ្ជាក់សិទ្ធិប្រើប្រាស់៖</strong> គាំទ្រតែមាតិកាដែលអ្នកជាម្ចាស់ មានការអនុញ្ញាតពីម្ចាស់សិទ្ធិ ឬ Creative Commons និងគោរពលក្ខខណ្ឌវេទិកា។
+            </li>
+            <li data-i18n="guide_step_4">
+              <strong>៤. រក្សាទុកទៅក្នុងទូរស័ព្ទ៖</strong> ពេលរួចរាល់ ចុច "រក្សាទុកទៅក្នុងទូរស័ព្ទ" ឬ "រក្សាទុកទៅ Photos" នៅលើ iPhone/Android។
+            </li>
+          </ol>
+
+          <hr class="divider" />
+
+          <h2 class="section-heading" data-i18n="access_heading">របៀបបើកឱ្យអ្នកប្រើប្រាស់ទូទៅចូលប្រើ (Public Access)</h2>
+          <p class="guide-text" data-i18n="access_intro">
+            Angkor Save ត្រូវបានរៀបចំជា Web App + PWA រួចរាល់ជាមួយ Dockerfile និងការកំណត់សម្រាប់ Render, Railway, Fly.io ឬ VPS ផ្ទាល់ខ្លួន ដើម្បីឱ្យអ្នកដាក់ឱ្យដំណើរការជាសាធារណៈបានយ៉ាងរហ័ស៖
+          </p>
+          <ul class="guide-list">
+            <li data-i18n="access_option_1">
+              <strong>Cloud Hosting (Render / Railway / Fly.io):</strong> Upload កូដទៅ GitHub រួចភ្ជាប់ជាមួយ <code>Dockerfile</code> ឬ <code>render.yaml</code> នោះអ្នកនឹងទទួលបានតំណ <code>https://...</code> ដែលមនុស្សគ្រប់គ្នាអាចបើកប្រើលើទូរស័ព្ទបានភ្លាមៗ។
+            </li>
+            <li data-i18n="access_option_2">
+              <strong>Self-Host លើ VPS ឬម៉ាស៊ីនផ្ទាល់ខ្លួន៖</strong> ដំណើរការ <code>./start.sh</code> ឬ <code>docker compose up -d</code> ជាមួយ Nginx HTTPS ។
+            </li>
+            <li data-i18n="access_option_3">
+              <strong>ដំឡើងជា App លើទូរស័ព្ទ (PWA):</strong> ពេលបើកតំណ HTTPS លើទូរស័ព្ទ អ្នកប្រើអាចចុច "Add to Home Screen" ដើម្បីប្រើដូចកម្មវិធីទូរស័ព្ទ។
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer" role="contentinfo">
+      <p class="footer-note" data-i18n="footer_disclaimer">
+        Angkor Save · គាំទ្រតែការទាញយកមាតិកាដែលអ្នកប្រើមានសិទ្ធិទាញយក ឬត្រូវបានអនុញ្ញាតដោយម្ចាស់មាតិកា និងលក្ខខណ្ឌរបស់វេទិកា។
+      </p>
+      <div class="footer-links">
+        <button type="button" id="btn-footer-policy" class="btn-link" data-i18n="read_policy">អានគោលការណ៍សិទ្ធិ</button>
+        <button type="button" id="btn-footer-install" class="btn-link" data-i18n="btn_share_access">ប្រើលើទូរស័ព្ទ</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SHARE / PHONE ACCESS / INSTALL MODAL -->
+  <div id="modal-share" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-share-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-share-title" class="modal-title" data-i18n="modal_share_title">ប្រើ និងដំឡើងលើទូរស័ព្ទ</h2>
+        <button type="button" id="btn-close-share-modal" class="btn-icon-sm" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-box">
+          <img id="app-qr-image" src="" alt="QR Code to open Angkor Save" width="180" height="180" />
+          <p id="app-qr-fallback" class="helper-text hidden" data-i18n="qr_fallback">មិនអាចផ្ទុក QR Code បានទេ — សូមចម្លងតំណខាងក្រោម។</p>
+        </div>
+        <p class="modal-desc" data-i18n="modal_share_desc">
+          ស្កេន QR Code ឬចម្លងតំណភ្ជាប់កម្មវិធីនេះនៅពេលដាក់លើ Domain/Server សាធារណៈ ដើម្បីបើកលើទូរស័ព្ទដៃ។
+        </p>
+        <div class="share-url-row">
+          <input type="text" id="share-app-url-input" class="search-input mono" readonly />
+          <button type="button" id="btn-copy-app-url" class="btn-secondary btn-compact" data-i18n="btn_copy">ចម្លង</button>
+        </div>
+
+        <button type="button" id="btn-pwa-install" class="btn-primary full-width hidden" data-i18n="btn_pwa_install">
+          ដំឡើងកម្មវិធី Angkor Save លើទូរស័ព្ទ
+        </button>
+
+        <div class="install-instructions">
+          <p><strong data-i18n="install_ios_title">សម្រាប់ iPhone (Safari):</strong> <span data-i18n="install_ios_desc">ចុចប៊ូតុង Share (ព្រួញឡើងលើ) -> ជ្រើសរើស "Add to Home Screen"។</span></p>
+          <p><strong data-i18n="install_android_title">សម្រាប់ Android (Chrome):</strong> <span data-i18n="install_android_desc">ចុចម៉ឺនុយ (⋮) -> ជ្រើសរើស "Install app" ឬ "Add to Home screen"។</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHTS & POLICY MODAL -->
+  <div id="modal-policy" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-policy-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-policy-title" class="modal-title" data-i18n="modal_policy_title">គោលការណ៍សិទ្ធិ និងការប្រើប្រាស់ស្របច្បាប់</h2>
+        <button type="button" id="btn-close-policy-modal" class="btn-icon-sm" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body policy-body">
+        <p data-i18n="policy_p1">
+          Angkor Save ត្រូវបានបង្កើតឡើងសម្រាប់តែការប្រើប្រាស់ស្របច្បាប់ និងគោរពកម្មសិទ្ធិបញ្ញា៖
+        </p>
+        <ul class="guide-list">
+          <li data-i18n="policy_l1">ទាញយកវីដេអូផ្ទាល់ខ្លួនរបស់អ្នក ឬបម្រុងទុកសំឡេង/វីដេអូដែលអ្នកជាម្ចាស់។</li>
+          <li data-i18n="policy_l2">ទាញយកមាតិកាដែលមានការអនុញ្ញាតជាលាយលក្ខណ៍អក្សរពីម្ចាស់សិទ្ធិ ឬស្ថិតក្រោមអាជ្ញាប័ណ្ណ Creative Commons / សាធារណៈ។</li>
+          <li data-i18n="policy_l3">មិនគាំទ្រការរំលងប្រព័ន្ធការពារ DRM វីដេអូឯកជន វីដេអូគិតថ្លៃ ឬមាតិកាដែលល្មើសលក្ខខណ្ឌរបស់វេទិកា។</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

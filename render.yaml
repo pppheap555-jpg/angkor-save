@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: angkor-save
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: ANGKOR_SAVE_FILE_TTL
+        value: "3600"

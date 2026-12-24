@@ -1,0 +1,19 @@
+services:
+  angkor-save:
+    build: .
+    container_name: angkor-save
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - ANGKOR_SAVE_MAX_DURATION=10800
+      - ANGKOR_SAVE_MAX_FILESIZE_MB=1500
+      - ANGKOR_SAVE_FILE_TTL=3600
+      # Optional: mount a Netscape-format cookies file if hosting on a datacenter IP
+      # - ANGKOR_SAVE_COOKIES_FILE=/app/cookies.txt
+    volumes:
+      - angkor_downloads:/app/downloads
+
+volumes:
+  angkor_downloads:
