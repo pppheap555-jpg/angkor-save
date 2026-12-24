@@ -16,8 +16,8 @@
 ## របៀបបើកឱ្យគេចូលប្រើជាសាធារណៈ (Public Hosting & Deployment)
 
 ### ជម្រើសទី ១៖ Cloud Hosting (Render / Railway / Fly.io) — ងាយស្រួលបំផុត
-1. បង្កើត Repository នៅលើ GitHub រួច upload ថត `angkor-save/` ទាំងមូល។
-2. **Render.com**: បង្កើត New Blueprint ឬ Web Service ភ្ជាប់ GitHub repo ដោយប្រើ `render.yaml` / `Dockerfile` -> ទទួលបានតំណ `https://angkor-save.onrender.com`។
+1. [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/pppheap555-jpg/angkor-save)
+2. **Render.com**: ចុចប៊ូតុង Deploy ខាងលើ ឬភ្ជាប់ GitHub repo `pppheap555-jpg/angkor-save` ដោយប្រើ `render.yaml` / `Dockerfile` -> ទទួលបានតំណ `https://...onrender.com`។
 3. **Fly.io** (ស្ថានីយ Singapore `sin` ជិតកម្ពុជា):
    ```bash
    fly launch --copy-config
