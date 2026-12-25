@@ -1,10 +1,10 @@
 (() => {
   const HISTORY_KEY = "angkor_save_history_v1";
-  const PREFS_KEY = "angkor_save_prefs_v1";
+  const PREFS_KEY = "angkor_save_prefs_v2";
   const SAMPLE_PUBLIC_URL = "https://www.tiktok.com/@tiktok/video/7106594312292453675";
 
   const state = {
-    lang: "km",
+    lang: "en",
     theme: "light",
     mode: "video",
     quality: 720,
@@ -16,7 +16,6 @@
     historyFilter: "all",
     historyQuery: "",
     history: [],
-    deferredInstallPrompt: null,
     lastError: null,
   };
 
@@ -27,7 +26,7 @@
   }
 
   function t(key) {
-    const dict = window.ANGKOR_I18N[state.lang] || window.ANGKOR_I18N.km;
+    const dict = window.ANGKOR_I18N[state.lang] || window.ANGKOR_I18N.en;
     return dict[key] || key;
   }
 
@@ -37,7 +36,7 @@
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => {
       els.toast.classList.add("hidden");
-    }, 3000);
+    }, 2600);
   }
 
   function loadPrefs() {
@@ -103,7 +102,7 @@
   function applyLanguage(lang) {
     state.lang = lang;
     document.documentElement.lang = lang;
-    els.langToggleLabel.textContent = lang === "km" ? "EN" : "ខ្មែរ";
+    els.langToggleLabel.textContent = lang === "en" ? "ខ្មែរ" : "EN";
 
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.getAttribute("data-i18n");
@@ -264,7 +263,6 @@
     const map = {
       downloader: { tab: els.tabDownloader, panel: els.panelDownloader },
       history: { tab: els.tabHistory, panel: els.panelHistory },
-      guide: { tab: els.tabGuide, panel: els.panelGuide },
     };
     Object.entries(map).forEach(([key, pair]) => {
       const active = key === tabName;
@@ -461,7 +459,6 @@
     els.btnSaveFile.href = job.download_url;
     els.btnSaveFile.setAttribute("download", job.filename || "angkor-save-media");
 
-    // Show Web Share button if supported on device (great for iOS Save Video / Android Share)
     const canShare = typeof navigator.share === "function" && typeof navigator.canShare === "function";
     els.btnShareFile.classList.toggle("hidden", !canShare);
     els.btnShareFile.dataset.jobId = job.job_id;
@@ -692,7 +689,7 @@
 
       const btnRe = document.createElement("button");
       btnRe.type = "button";
-      btnRe.className = "btn-tool btn-tool-accent";
+      btnRe.className = "btn-tool";
       btnRe.textContent = t("history_redownload");
       btnRe.addEventListener("click", () => handleHistoryRedownload(item));
 
@@ -724,7 +721,6 @@
   }
 
   async function handleHistoryRedownload(item) {
-    // Check if the converted file is still cached on the server
     try {
       const check = await fetch(`/api/jobs/${item.job_id}`);
       if (check.ok) {
@@ -795,47 +791,25 @@
     }
   }
 
-  function openShareModal() {
-    const currentOrigin = window.location.origin;
-    els.shareAppUrlInput.value = currentOrigin;
-    els.appQrFallback.classList.add("hidden");
-    els.appQrImage.classList.remove("hidden");
-    els.appQrImage.onload = () => {
-      els.appQrImage.classList.remove("hidden");
-      els.appQrFallback.classList.add("hidden");
-    };
-    els.appQrImage.onerror = () => {
-      els.appQrImage.classList.add("hidden");
-      els.appQrFallback.classList.remove("hidden");
-    };
-    els.appQrImage.src = `/api/qr?data=${encodeURIComponent(currentOrigin)}`;
-    els.modalShare.classList.remove("hidden");
-  }
-
   function openPolicyModal() {
     els.modalPolicy.classList.remove("hidden");
   }
 
   function closeModals() {
-    els.modalShare.classList.add("hidden");
     els.modalPolicy.classList.add("hidden");
   }
 
   function init() {
-    // Bind elements
     els.langToggleLabel = $("lang-toggle-label");
     els.btnLangToggle = $("btn-lang-toggle");
     els.btnThemeToggle = $("btn-theme-toggle");
     els.iconSun = $("icon-sun");
     els.iconMoon = $("icon-moon");
-    els.btnOpenShareModal = $("btn-open-share-modal");
 
     els.tabDownloader = $("tab-downloader");
     els.tabHistory = $("tab-history");
-    els.tabGuide = $("tab-guide");
     els.panelDownloader = $("panel-downloader");
     els.panelHistory = $("panel-history");
-    els.panelGuide = $("panel-guide");
     els.historyCountBadge = $("history-count-badge");
 
     els.downloadForm = $("download-form");
@@ -891,18 +865,9 @@
     els.historyList = $("history-list");
     els.historyEmpty = $("history-empty");
 
-    els.modalShare = $("modal-share");
-    els.btnCloseShareModal = $("btn-close-share-modal");
-    els.appQrImage = $("app-qr-image");
-    els.appQrFallback = $("app-qr-fallback");
-    els.shareAppUrlInput = $("share-app-url-input");
-    els.btnCopyAppUrl = $("btn-copy-app-url");
-    els.btnPwaInstall = $("btn-pwa-install");
-
     els.modalPolicy = $("modal-policy");
     els.btnClosePolicyModal = $("btn-close-policy-modal");
     els.btnFooterPolicy = $("btn-footer-policy");
-    els.btnFooterInstall = $("btn-footer-install");
     els.toast = $("toast");
 
     loadPrefs();
@@ -914,9 +879,8 @@
     setBitrate(state.bitrate);
     applyLanguage(state.lang);
 
-    // Event bindings
     els.btnLangToggle.addEventListener("click", () => {
-      applyLanguage(state.lang === "km" ? "en" : "km");
+      applyLanguage(state.lang === "en" ? "km" : "en");
     });
 
     els.btnThemeToggle.addEventListener("click", () => {
@@ -925,7 +889,6 @@
 
     els.tabDownloader.addEventListener("click", () => switchTab("downloader"));
     els.tabHistory.addEventListener("click", () => switchTab("history"));
-    els.tabGuide.addEventListener("click", () => switchTab("guide"));
 
     els.urlInput.addEventListener("input", (e) => {
       detectUrlPlatform(e.target.value);
@@ -1006,39 +969,16 @@
       }
     });
 
-    // Modals
-    els.btnOpenShareModal.addEventListener("click", openShareModal);
-    els.btnFooterInstall.addEventListener("click", openShareModal);
-    els.btnCloseShareModal.addEventListener("click", closeModals);
-    els.btnCopyAppUrl.addEventListener("click", () => copyText(els.shareAppUrlInput.value));
-
     els.btnOpenPolicy.addEventListener("click", openPolicyModal);
     els.btnFooterPolicy.addEventListener("click", openPolicyModal);
     els.btnClosePolicyModal.addEventListener("click", closeModals);
 
-    [els.modalShare, els.modalPolicy].forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) closeModals();
-      });
+    els.modalPolicy.addEventListener("click", (e) => {
+      if (e.target === els.modalPolicy) closeModals();
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeModals();
-    });
-
-    // PWA install prompt
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      state.deferredInstallPrompt = e;
-      els.btnPwaInstall.classList.remove("hidden");
-    });
-
-    els.btnPwaInstall.addEventListener("click", async () => {
-      if (!state.deferredInstallPrompt) return;
-      state.deferredInstallPrompt.prompt();
-      await state.deferredInstallPrompt.userChoice;
-      state.deferredInstallPrompt = null;
-      els.btnPwaInstall.classList.add("hidden");
     });
 
     if ("serviceWorker" in navigator) {

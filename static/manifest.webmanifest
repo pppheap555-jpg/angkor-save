@@ -1,14 +1,14 @@
 {
   "name": "Angkor Save – Video Downloader & MP3 Converter",
   "short_name": "Angkor Save",
-  "description": "កម្មវិធីទាញយកវីដេអូ YouTube, YouTube Shorts, TikTok កម្រិត 360p–1080p និងបម្លែង MP3 ទៅក្នុងទូរស័ព្ទ។",
+  "description": "Fast Video Downloader & MP3 Converter for YouTube, Shorts, and TikTok.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#F8F5EE",
   "theme_color": "#CD4124",
-  "lang": "km",
+  "lang": "en",
   "icons": [
     {
       "src": "/static/icons/icon-180.png",
